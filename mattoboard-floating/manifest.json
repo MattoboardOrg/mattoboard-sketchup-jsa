@@ -1,0 +1,19 @@
+{
+  "manifestFormatVersion": "1.0.0",
+  "id": "mattoboard-ipad-preview-floating",
+  "name": "MattoBoard (floating)",
+  "baseUrl": "https://mattoboard-staging--jsa-ipad-fm0byzfy.web.app/",
+  "mainFile": "sketchup",
+  "description": "MattoBoard iPad beta preview in a floating window, to test whether iPad honors manifest width/height.",
+  "version": "0.1.0",
+  "creator": "MattoBoard",
+  "copyright": "2026 MattoBoard",
+  "window": { "type": "floating", "width": 480, "height": 760, "right": 40, "top": 60 },
+  "commands": {
+    "open-mattoboard-floating": {
+      "title": "MattoBoard (floating)",
+      "description": "Open the MattoBoard panel in a floating window."
+    }
+  },
+  "menuItems": [{ "type": "item", "commandId": "open-mattoboard-floating" }]
+}
