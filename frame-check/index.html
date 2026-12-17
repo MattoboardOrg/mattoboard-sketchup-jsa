@@ -51,6 +51,28 @@
       }
       fact('userAgent', navigator.userAgent);
       try {
+        var su = window.sketchup;
+        fact(
+          'window.sketchup',
+          su ? 'present, keys: ' + Object.keys(su).join(', ') : '(absent)',
+          su ? 'ok' : undefined
+        );
+        if (su) {
+          var proto = Object.getPrototypeOf(su);
+          var pkeys = proto && proto !== Object.prototype ? Object.getOwnPropertyNames(proto) : [];
+          if (pkeys.length) fact('window.sketchup proto keys', pkeys.join(', '));
+          fact('jsa_bootstrap in sketchup', 'jsa_bootstrap' in su, 'jsa_bootstrap' in su ? 'ok' : 'bad');
+        }
+      } catch (e) {
+        fact('window.sketchup', 'threw: ' + e.message, 'bad');
+      }
+      fact('window.SketchUpApi', window.SketchUpApi ? 'present' : '(absent)');
+      try {
+        fact('window.frameElement', window.frameElement ? 'present' : 'null');
+      } catch (e) {
+        fact('window.frameElement', 'threw: ' + e.message);
+      }
+      try {
         localStorage.setItem('mb-probe', '1');
         fact('localStorage', localStorage.getItem('mb-probe') === '1' ? 'works' : 'write lost', 'ok');
         localStorage.removeItem('mb-probe');
