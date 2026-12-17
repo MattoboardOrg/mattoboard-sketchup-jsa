@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MB Frame Check (iPad)</title>
+    <style>
+      body { font: 13px/1.5 -apple-system, system-ui, sans-serif; margin: 12px; color: #222; }
+      h1 { font-size: 15px; margin: 0 0 8px; }
+      dt { font-weight: 600; margin-top: 8px; }
+      dd { margin: 0; word-break: break-all; font-family: ui-monospace, monospace; font-size: 12px; }
+      .ok { color: #0a7a2f; }
+      .bad { color: #b3261e; }
+      iframe { width: 100%; height: 320px; border: 1px solid #999; margin-top: 8px; background: #fff; }
+      .note { color: #555; font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <h1>MattoBoard frame check (iPad JSA)</h1>
+    <dl id="facts"></dl>
+    <p class="note">
+      The box below embeds the hosted MattoBoard panel. If the panel renders, the
+      <code>frame-ancestors</code> CSP accepts this host. If it stays blank, the
+      CSP (or the framebuster) blocked it — report everything above this line.
+    </p>
+    <div id="frame-slot"></div>
+    <script>
+      var PANEL_URL = 'https://mattoboard-staging--jsa-ipad-fm0byzfy.web.app/sketchup';
+      var dl = document.getElementById('facts');
+      function fact(k, v, cls) {
+        var dt = document.createElement('dt');
+        dt.textContent = k;
+        var dd = document.createElement('dd');
+        dd.textContent = String(v);
+        if (cls) dd.className = cls;
+        dl.appendChild(dt);
+        dl.appendChild(dd);
+      }
+      fact('location.href', location.href);
+      fact('document.referrer', document.referrer || '(empty)');
+      try {
+        var ao = location.ancestorOrigins;
+        fact('ancestorOrigins', ao && ao.length ? Array.prototype.join.call(ao, ', ') : '(empty)');
+      } catch (e) {
+        fact('ancestorOrigins', 'unavailable: ' + e.message);
+      }
+      try {
+        fact('window.top === window', window.top === window);
+      } catch (e) {
+        fact('window.top === window', 'cross-origin ancestor (access threw: ' + e.message + ')');
+      }
+      fact('userAgent', navigator.userAgent);
+      try {
+        localStorage.setItem('mb-probe', '1');
+        fact('localStorage', localStorage.getItem('mb-probe') === '1' ? 'works' : 'write lost', 'ok');
+        localStorage.removeItem('mb-probe');
+      } catch (e) {
+        fact('localStorage', 'blocked: ' + e.message, 'bad');
+      }
+      try {
+        fact('indexedDB', window.indexedDB ? 'present' : 'missing', window.indexedDB ? 'ok' : 'bad');
+      } catch (e) {
+        fact('indexedDB', 'blocked: ' + e.message, 'bad');
+      }
+      fact('panel URL under test', PANEL_URL);
+      var f = document.createElement('iframe');
+      f.src = PANEL_URL;
+      f.addEventListener('load', function () {
+        fact('iframe load event', 'fired (blank frame can still mean CSP-blocked — look at the box)');
+      });
+      document.getElementById('frame-slot').appendChild(f);
+    </script>
+  </body>
+</html>

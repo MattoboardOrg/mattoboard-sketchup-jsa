@@ -1,0 +1,19 @@
+{
+  "manifestFormatVersion": "1.0.0",
+  "id": "mattoboard-ipad-preview",
+  "name": "MattoBoard (preview)",
+  "baseUrl": "https://mattoboard-staging--jsa-ipad-fm0byzfy.web.app/",
+  "mainFile": "sketchup",
+  "description": "MattoBoard materials and objects for SketchUp — iPad beta preview build.",
+  "version": "0.1.0",
+  "creator": "MattoBoard",
+  "copyright": "2026 MattoBoard",
+  "window": { "type": "sidebar" },
+  "commands": {
+    "open-mattoboard": {
+      "title": "MattoBoard",
+      "description": "Open the MattoBoard panel."
+    }
+  },
+  "menuItems": [{ "type": "item", "commandId": "open-mattoboard" }]
+}

@@ -1,0 +1,19 @@
+{
+  "manifestFormatVersion": "1.0.0",
+  "id": "mb-frame-check-ipad",
+  "name": "MB Frame Check",
+  "baseUrl": "/",
+  "mainFile": "index.html",
+  "description": "MattoBoard JSA probe: reports the iPad webview's origin facts and embeds the hosted panel to test CSP frame-ancestors.",
+  "version": "0.1.0",
+  "creator": "MattoBoard",
+  "copyright": "2026 MattoBoard",
+  "window": { "type": "floating", "width": 460, "height": 640, "right": 60, "top": 80 },
+  "commands": {
+    "open-frame-check": {
+      "title": "MB Frame Check",
+      "description": "Open the MattoBoard frame-check probe."
+    }
+  },
+  "menuItems": [{ "type": "item", "commandId": "open-frame-check" }]
+}
